@@ -1,0 +1,14 @@
+[
+  {
+    "email": "vicky2411@gmail.com",
+    "password": "Samgirl@24"
+  },
+  {
+    "email": "invaliduser@example.com",
+    "password": "wrongpassword"
+  },
+  {
+    "email": "validuser@example.com",
+    "password": "wrongpassword"
+  }
+]

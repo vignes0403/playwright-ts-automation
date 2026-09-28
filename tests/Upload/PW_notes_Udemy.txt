@@ -1,0 +1,96 @@
+ARIA - accessible rich internet apps
+a set of std html attributes & roles created by w3c
+-make web content & dynamic apps more accessible to disbled
+-Accessibility (a11y) testing
+
+Assertion for actions -> 30 sec default 
+Assertion for expect -> 5 sec default
+
+default timeout update in config
+
+export default defineConfig({
+expect:{
+  timeout:15000
+}
+})
+
+await page.locator('#retailsrch').click({timeout:60000}) // action assertion custom timeout instead default
+await expect(page.locator('#srchbtn')).toBeVisible({timeout:20000})// expect assertion custom timeout instead
+
+
+Visibility assertions
+
+locator.toBeAttached-> verifies element attached to DOM
+locator.toBeVisible-> verifies element visible on page
+locator.toBeHidden-> verifies element not visible on page
+locator.toHaveAccessibleDescription-> verifies element to have accessible description
+locator.toHaveAccessibleNmae-> verifies element to have accessible name
+
+state assertions
+locator.toBeChecked ->verifies radio button or check boxes
+locator.toBeDisabled ->verifies element disabled
+locator.toBeEditable ->verifies element editable
+locator.toBeEnabled ->verifies element enabled to interact
+locator.toBeFocused ->verifies element has keyboard focus
+
+
+text assertion
+locator.toContainText
+locator.toHaveText -> verifies the labels & text in page(exisiting elements) 
+locator.toHaveValue ->verifies the data in an input field(provided value)
+locator.toHaveValues
+
+
+attributes & properties assertion
+locator.toContainClass('partial value') - class attribute present in DOM?
+locator.toHaveClass('exact value') - exact CSS class
+locator.toHaveAttribute('type','email') - verifies DOM attribute
+locator.toHaveCSS('color') - verifies CSS property value
+locator.toHaveId('username') - verifies the element Id
+
+
+count Assertion
+.toHaveCount- verifies no of matching elements
+
+role assertions
+.toHaveRole -verifies aria role, button or radio or link
+
+
+page assertions
+expect(page).toHaveTitle
+expect(page).toHaveUrl
+
+API 
+await expect(response).toBeOk() -> verifies 2xx status code
+
+NUMERIC assertion
+expect(value).tobeCloserto(80,2) -> 80.9 +- 2
+
+Collection & string assertion
+
+toContainClass
+tocontainequal({id:1,name:'john})
+toHaveLength
+tomatch
+
+
+regex for a Ids
+/^ORD-\d{8}$/ - product ORD-12345678 delivered
+
+regex for a email
+/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
+
+negative assertions
+.not
+
+expect(element).not.toBeEnabled
+expect(element).not.toBeVisible
+expect(element).not.toEqual
+
+
+soft assertion
+.soft
+
+expect.soft(element).toMatch(/ord-\d{5}/i)
+

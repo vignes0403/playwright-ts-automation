@@ -1,0 +1,236 @@
+PW pros -> AI integration
+PW drawbacks -> canvas element, performance testing, mobile app, desktop
+
+npm install -D @types/node =>for filesync & filepath
+
+filepath default to use
+
+import * as fs from 'fs'
+import * as path from 'path'
+
+const safePath = path.resolve(process.cwd(), 'tests', 'Upload', 'data.json'); 
+
+Json parse-> Json.parse(fs.readFileSync(jsonPath,'utf-8'))
+
+
+npm install csv-parse ->install csv reader
+import {parse} from 'csv parse/sync'
+rawData=parse(fs.readFileSync(csvpath,'utf-8'))
+parse(rawData,{
+    coloumns:true,
+    skip_empty_lines:true
+})
+
+
+npm install xlsx ->install excel reader
+npm audit
+npm audit fix(if vulnerability exists)
+
+npm install exceljs(modern)
+
+
+
+TypeScript
+import ExcelJS from 'exceljs';
+
+async function readExcelAsJson(filePath: string) {
+  const workbook = new ExcelJS.Workbook();
+  
+  // 1. You MUST use await because it reads asynchronously!
+  await workbook.xlsx.readFile(filePath);
+  
+  // 2. Get the first sheet (exceljs uses 1-based indexing, not 0)
+  const sheet = workbook.getWorksheet(1);
+  
+  const jsonData: any[] = [];
+  
+  // 3. Grab row 1 to use as our JSON keys (Email, Password, etc.)
+  const headers = sheet.getRow(1).values as string[];
+
+  // 4. Loop through the remaining rows and build the JSON objects
+  sheet.eachRow((row, rowNumber) => {
+    if (rowNumber === 1) return; // Skip the header row
+    
+    const rowObject: any = {};
+    row.eachCell((cell, colNumber) => {
+      // Map the cell value to the correct header name
+      rowObject[headers[colNumber]] = cell.value; 
+    });
+    
+    jsonData.push(rowObject);
+  });
+
+  return jsonData;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hooks
+test.beforeAll() - 1st, execution starts with this
+test.beforeEach() - executes before each test case
+
+
+test.AfterAll() - last, execution ends with this
+test.AfterEach() - executes After each test case
+
+
+==groups==
+
+test.describe('Test Suit', ()=>{
+
+test('verify group',async({page})=>{
+console.log('group test')
+})
+
+})
+
+==tags==
+test('verify',{tag=['@smoke','@suit']},async({page})=>{
+console.log('sanity')
+})
+
+
+npx playwright test 1PWTagsAnnotation.spec.ts --grep '@smoke'
+executes smoke tags present in TC
+
+--grep or -g both denotes group
+                
+npx playwright test -g '@smoke'
+without test case name, checks entire test folder for smoke tag
+
+npx playwright test tcname --grep '@regression|@sanity' (or -one of the tag is present TC initiates)
+npx playwright test tcname -g '(?=.*@regression)(?=.*@sanity)' (and -both tag required for TC execution)
+npx playwright test tcname --grep '@regression|@sanity' (and -both tag required for TC execution)
+'' single quotes worked for all tag options except invert
+"" double quotes are recommened(to overcome powershell issue)
+
+
+
+
+annotations
+test.slow() --> default -30s, slow makes it 90s for waiting
+test.only() --> runs the particular test
+test.fixme() --> work in progress, need to fix later (test case skipped)
+test.skip('browser==firefox',skip due to this condition) -->skips the particular test case
+test.fail('browser==chrome', bug unfixed) -->(predicting) bug or broken flow, pass if the bug is present.
+                                                        fails whrn bug is fixed. 
+
+
+
+Parallel execution
+
+through config file
+update -> threads=workers & fullyParallel
+
+through code (over rides config)
+test.describe.configure({mode:'serial'})//parallel,serial & default
+
+though terminal or command level update over rides both abv
+npx playwright test Parallel.spec.ts --workers=5
+creates 5 workers irrespective to code & config
+
+
+
+scrolling
+
+element.scrollIntoViewIfNeeded --> similar to focus
+
+page.evaluate(()=>window.scrollTo(0,0))--> scroll based on coordinates
+
+page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)) 
+
+let currH=page.evaluate(()=>document.body.scrollHeight)--fetches the position(Height-vertical, Width -horizontal scrolling)
+let currH2=page.evaluate(()=>window.scrollY)--fetches the position(Y-vertical, X -horizontal scrolling)
+
+
+infinite scroll in select from dropdown
+
+dropdownElement.evaluate(async(select:HTMLSelectElement)=>{}
+while(true)
+let itemFound=Array.from(select.options).some((item)=>item==='Item 250') while
+select.scrollTop=select.scrollHeight
+await new Promise(resolve)=setTimeout(resolve,100)
+
+
+frames
+2 way handling
+
+frame
+frameLocator
+
+page.frames=Totalframes.length
+
+approach 1
+frame1=frame({url:'framelink'})
+if(frame1){
+    frame1.locator('.frameLocator').fill('value')
+}
+else {cosnole('frame unavailable)
+test.fail(true)}
+
+approach2
+page.frameLocator('locator').fill('value')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+dropdownElement.evaluate(async (select:HTMLSelectElement)=>{
+
+while(true){
+const itemFound=Array.from(select.options).some(options=>options.text==='item 200')
+
+    if (itemFound){
+        break
+    }
+}
+
+select.scrollTop=select.scrollHeight
+
+})
+

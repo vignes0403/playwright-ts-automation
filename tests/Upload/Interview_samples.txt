@@ -1,0 +1,23 @@
+Second largest number in an array
+Reverse a string
+Palindrome program
+Find largest and smallest number in an array
+Find the difference between largest and smallest number
+Move all zeros to the right in an array
+Explain Page Object Model (POM)
+Write Playwright code for a given scenario
+How do you handle calendar/date picker scenarios?
+How do you handle dropdowns in Playwright?
+Explain POManager
+Explain custom fixtures
+Explain hooks and tags
+Explain Promiseall()
+How do you handle frames, windows/pages and popups?
+How do you locate an element in Playwright?
+Which locators do you prefer? (getByRole, getByPlaceholder, getByLabel, CSS, etc)
+Explain your Playwright automation framework
+How would you create a framework from scratch? (Pages, POManager, fixtures, test data, spec files)
+How do you integrate Playwright with GitHub and Jenkins?
+Explain your project automation and how you implemented it
+How many regression test cases do you have?
+If you have to start a new framework, how much time will you take to set up everything?
