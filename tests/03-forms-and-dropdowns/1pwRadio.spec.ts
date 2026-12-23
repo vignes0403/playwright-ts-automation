@@ -1,6 +1,16 @@
+/*
+ * Order / Track: PW-08
+ * Topic: Radio Buttons & Checkboxes
+ * Purpose: Demonstrates checking radio buttons, bulk check/uncheck of weekday checkboxes with loops & .map(), slicing, and state toggling.
+ * Key Concepts: check, uncheck, isChecked, toBeChecked, not.toBeChecked, Array.map, slice, Map
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Prefer .check() over .click() for radios/checkboxes because .check() is idempotent and waits for checked state.
+ * Run Command: npx playwright test tests/03-forms-and-dropdowns/1pwRadio.spec.ts
+ */
 import {test, expect, Locator, Browser} from '@playwright/test'
 // (2) check Box & radio button, check & toBeChecked 
 //test.only - run this test alone during execution
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure and skips all other tests.
 test.only('verify radio & check buttons', async({page})=>{
     await page.goto('https://testautomationpractice.blogspot.com/',{waitUntil:'commit'});// 'commit, domcontentloaded'
 
@@ -40,6 +50,7 @@ await expect(checkdays).toBeEnabled()
 await expect(checkdays).toBeVisible()
 
 await checkdays.check()
+// [CHECK MANUALLY]: Missing await on async Playwright assertion expect(checkdays).toBeChecked().
 expect(checkdays).toBeChecked()
 }
 

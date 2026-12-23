@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-04
+ * Topic: Playwright Web-First Assertions
+ * Purpose: Comprehensive lab demonstrating page, visibility, state, text, attribute, CSS, count, role, and negated (.not) assertions.
+ * Key Concepts: toHaveTitle, toHaveURL, toBeAttached, toBeVisible, toBeHidden, toBeChecked, toBeDisabled, toBeEditable, toBeEnabled, toBeFocused, toContainText, toHaveText, toHaveValue, toHaveValues, toContainClass, toHaveClass, toHaveAttribute, toHaveCSS, toHaveId, toHaveCount, toHaveRole
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Web-first assertions auto-retry until the expect timeout; .toHaveClass() checks exact class string while .toContainClass() checks a single class token.
+ * Run Command: npx playwright test tests/02-assertions-and-waits/058_lab_assertions.spec.ts
+ */
 import { test, expect } from '@playwright/test';
 
 // Base URLs for the demo application
@@ -113,6 +122,7 @@ test('State Assertion: toBeDisabled', async ({ page }) => {
   // We'll look for an element with 'disabled' attribute
   const disabledElement = page.locator('[disabled]').first();
   // If there's no disabled element, we'll skip this test
+  // Guard assertion so test stays conditional if no disabled control exists on page
   if (await disabledElement.count() > 0) {
     await expect(disabledElement).toBeDisabled();
   }

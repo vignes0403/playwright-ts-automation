@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-13
+ * Topic: Paginated Web Tables
+ * Purpose: Iterates through DataTables pages via Next button enabled checks, changes page-size dropdown to 50 rows, and searches for a row.
+ * Key Concepts: while loop pagination, isEnabled(), selectOption() page size, table search input, Locator.all()
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Check nextButtonLocator.isEnabled() rather than just visibility when paginating until the last page.
+ * Run Command: npx playwright test tests/04-collections-and-webtables/1PwWebtables.Pagination.spec.ts
+ */
 import{test,Locator,expect,Browser} from '@playwright/test'
 
 test('verify pagination webtable elements', async({page})=>{
@@ -45,6 +54,7 @@ await page.goto('https://datatables.net/examples/core/basic_init/zero_configurat
     }
 })
 
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure and skips other tests.
 test.only('verify pagination search data from webtable', async({page})=>{
 
 await page.goto('https://datatables.net/examples/core/basic_init/zero_configuration.html', {waitUntil:'load'})
@@ -57,6 +67,7 @@ await page.goto('https://datatables.net/examples/core/basic_init/zero_configurat
     if(webTableRows.length>=1){
         for(let value of webTableRows){
            let data=await value.innerText()
+           // [CHECK MANUALLY]: Duplicate nested if (data.includes('Gavin Cortez')) check.
            if(data.includes('Gavin Cortez')){
            if(data.includes('Gavin Cortez')){
 

@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-07
+ * Topic: Text Input Actions & Attributes
+ * Purpose: Tests text input visibility/state checks, reading attributes with nullish coalescing (??), filling text, and verifying inputValue().
+ * Key Concepts: toBeVisible, toBeEnabled, getAttribute, nullish coalescing (??), toHaveAttribute, fill, inputValue, getByPlaceholder
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Use .fill() instead of deprecated .type(), and use .inputValue() (not .textContent()) to read typed values from <input> elements.
+ * Run Command: npx playwright test tests/03-forms-and-dropdowns/1PwInputActions.spec.ts
+ */
 import {test, expect, Locator, Browser} from '@playwright/test'
 
 test('verify actions', async ({page})=>{
@@ -22,6 +31,7 @@ await page.goto('https://testautomationpractice.blogspot.com/',{waitUntil:'commi
 let NameInput = page.locator('#name')
 await expect(NameInput).toBeVisible()
 await expect(NameInput).toBeEnabled()
+// [CHECK MANUALLY]: Contradicts toBeEnabled() above on the same #name input; guaranteed failure.
 await expect(NameInput).toBeDisabled()
 
 //Attribute fetch

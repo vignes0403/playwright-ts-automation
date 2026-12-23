@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-14
+ * Topic: Date Pickers & Calendar Widgets
+ * Purpose: Automates jQuery prev/next calendar navigation with a typed helper function, month/year dropdown calendars, and Booking.com date selection.
+ * Key Concepts: typed Page helper with default param (future: boolean = true), while loop calendar traversal, selectOption, getByTestId
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Extract calendar prev/next traversal into a parameterized helper to avoid duplicating date-selection loops across tests.
+ * Run Command: npx playwright test tests/05-datepickers/1PwDatePicker.spec.ts
+ */
 import{test,Locator,expect,Browser,Page} from '@playwright/test'
 
 const SelectDates= async (page:Page,year:string,month:string,date:string,future:boolean=true)=>{
@@ -59,6 +68,7 @@ await page.goto('https://testautomationpractice.blogspot.com/', {waitUntil:'load
 const datepicker=page.locator('input[id="txtDate"]')
 await datepicker.click()
 
+// [CHECK MANUALLY]: Missing await on both .selectOption() calls.
 page.locator('select[class="ui-datepicker-month"]').selectOption('Dec')
 page.locator('select[class="ui-datepicker-year"]').selectOption('2027')
 
@@ -79,6 +89,7 @@ let dateArray  = await page.locator('table[class="ui-datepicker-calendar"] td').
 
 })
 
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure; booking.com URL also includes an expired/bot-challenged query param.
 test.only('verify Date Picker elements bootstrap dropdown', async({page})=>{
 
 await page.goto('https://www.booking.com/?chal_t=1788779169141&force_referer=', {waitUntil:'load'})
@@ -100,8 +111,10 @@ let checkoutYear='2026'
 while(true){
 
 
+// [CHECK MANUALLY]: .nth(0) is inside the CSS selector string instead of chained as .locator(...).nth(0).
 let monthLocator=page.locator('h3[class="e7addce19e af236b7586"].nth(0)')
 let actualMonthCheckin=await monthLocator.innerText()
+// [CHECK MANUALLY]: Overwriting actualMonthCheckin before .split(' ')[1] makes actualYearCheckin undefined.
 actualMonthCheckin=actualMonthCheckin.split(' ')[0]
 let actualYearCheckin=actualMonthCheckin.split(' ')[1]
 
@@ -130,8 +143,10 @@ break
 }
 // checkout
 while(true){
+// [CHECK MANUALLY]: .nth(1) is inside the CSS selector string instead of chained as .locator(...).nth(1).
 let monthLocator2=page.locator('h3[class="e7addce19e af236b7586"].nth(1)')
 let actualMonthCheckout=await monthLocator2.innerText()
+// [CHECK MANUALLY]: Overwriting actualMonthCheckout before .split(' ')[1] makes actualYearCheckout undefined.
 actualMonthCheckout=actualMonthCheckout.split(' ')[0]
 let actualYearCheckout=actualMonthCheckout.split(' ')[1]
 

@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-17
+ * Topic: Page & Infinite Dropdown Scrolling
+ * Purpose: Demonstrates window.scrollBy/scrollTo, scrollIntoViewIfNeeded(), infinite page scrolling until scrollHeight stops growing, and infinite <select> scrolling.
+ * Key Concepts: page.evaluate, window.scrollBy/scrollTo/scrollY, scrollIntoViewIfNeeded, document.body.scrollHeight, HTMLSelectElement.scrollTop
+ * QE Relevance: Good to know
+ * Key Takeaway / Gotcha: Playwright auto-scrolls elements into view before clicks, so explicit scrollIntoViewIfNeeded/evaluate is mainly needed for lazy/infinite loaders.
+ * Run Command: npx playwright test tests/06-mouse-keyboard-and-scroll/Scroll.spec.ts
+ */
 import{test,Locator,expect,Browser} from '@playwright/test'
 import { Dialog } from '@playwright/test' 
 // await page.screenshot({path:'tests/Download/screenshots/test1.png'})
@@ -47,6 +56,7 @@ test('scroll from footer to top',async({page})=>{
     
  await page.goto(url)
 await page.keyboard.press('End')
+// [CHECK MANUALLY]: Missing await on async page.evaluate(() => window.scrollTo(0, 0)).
 page.evaluate(()=>window.scrollTo(0,0)) //top of the page
 await page.keyboard.press('End')
 await page.evaluate(()=>window.scrollBy(0,-document.body.scrollHeight))//negative - inverse->to top
@@ -67,10 +77,12 @@ while(true){
     let bookFound=await targetBook.count()
     if (bookFound>0){
         await targetBook.scrollIntoViewIfNeeded()
+        // [CHECK MANUALLY]: Literal {path:'path'} writes an untracked 'path' file at repository root.
         await targetBook.screenshot({path:'path'})
         break
     }
 await page.waitForTimeout(1000)
+// [CHECK MANUALLY]: Missing await on async page.evaluate(() => window.scrollTo(...)).
 page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight))//will scroll down
 await page.waitForTimeout(2000)
 let currentHeight=await page.evaluate(()=>document.body.scrollHeight)
@@ -78,6 +90,7 @@ let currentHeight=await page.evaluate(()=>document.body.scrollHeight)
 console.log(currentHeight,prevHeight)
 if(currentHeight===prevHeight){
   let totalBookLocators =page.locator('[id="divItemCard"]')//number of book title locators in array
+   // [CHECK MANUALLY]: Missing () and await on totalBookLocators.count (logs method reference instead of count).
    console.log(totalBookLocators.count)
 
   break

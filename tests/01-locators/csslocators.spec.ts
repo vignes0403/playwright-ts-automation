@@ -1,4 +1,13 @@
 /*
+ * Order / Track: PW-02
+ * Topic: CSS Locators
+ * Purpose: Practices CSS selector combinations (tag#id, tag.class, [attribute], tag.class[attribute]) on Demo Web Shop search input.
+ * Key Concepts: page.locator, CSS ID/class/attribute selectors, Locator type annotation
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Combine tag/class/attribute only when needed for uniqueness; avoid waitForTimeout() in production suites.
+ * Run Command: npx playwright test tests/01-locators/csslocators.spec.ts
+ */
+/*
 CSS (Cascading Style Sheets) 
 
 html + js+ css
@@ -48,6 +57,7 @@ test("Verify CSS Locators",async ({page})=>{
 
     //tag.class[attribute=value]
     //await page.locator("input.search-box-text[value='Search store']").fill("T-Shirts");
+    // Combine class and attribute to uniquely target the store search input without relying on ID
     await page.locator(".search-box-text[value='Search store']").fill("T-Shirts");
 
 

@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-03
+ * Topic: Locator & XPath Playground
+ * Purpose: Early exploration script combining getBy* locators, CSS combinators, XPath expressions, .all(), and .count() on UltimateQA.
+ * Key Concepts: XPath locators, Locator.all(), Locator.count(), commented CSS combinators & .or() notes
+ * QE Relevance: Good to know
+ * Key Takeaway / Gotcha: Prefer Playwright chained locators (.and/.or) over complex XPath; calling .all() snapshots matched elements at that moment.
+ * Run Command: npx playwright test tests/01-locators/Demo.spec.ts
+ */
 import{test, expect, Locator, Browser} from '@playwright/test';
 
 test('Demo', async ({ page }) => {
@@ -107,6 +116,7 @@ await page.getByRole('button', { name: 'Sign in' }).click()
 
 await page.goto('https://ultimateqa.com/fake-landing-page',{waitUntil:'domcontentloaded'})//, {waitUntil: 'commit'})
 
+// [CHECK MANUALLY]: Invalid XPath syntax (and/or outside predicates) and unawaited unused locator expressions.
 page.locator('//a[contains(@class,"et_pb_button")] and [text()="View Courses"]')
 page.locator('//a[contains(@class,"et_pb_button")] or [text()="View Courses"]')
 
@@ -119,6 +129,7 @@ let sixElements:Locator = page.locator('//a[contains(@class,"et_pb_button")]')
 //locator to Array
 let sixArray = await sixElements.all()
 console.log(sixArray)
+// [CHECK MANUALLY]: Clicking all 6 buttons sequentially on one page may fail if the first click navigates away.
 for(let value of sixArray){
   await value.click()
 }

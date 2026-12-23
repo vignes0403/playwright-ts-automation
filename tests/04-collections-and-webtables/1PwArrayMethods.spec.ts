@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-11
+ * Topic: Locator Collections & Array Methods
+ * Purpose: Reads multiple product titles via .allTextContents() and .all(), iterating with .map(), regex tests, for..of, and for..in.
+ * Key Concepts: Locator.first/last/nth, allTextContents, all(), Locator[], Array.map, includes, regex .test()
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: innerText() respects CSS visibility while textContent() includes hidden DOM text; .all() returns an array of Locator objects.
+ * Run Command: npx playwright test tests/04-collections-and-webtables/1PwArrayMethods.spec.ts
+ */
 import{test,Locator,expect,Browser} from '@playwright/test'
 
 test('verify webtable elements', async({page})=>{
@@ -12,6 +21,7 @@ const products=page.locator('.product-title')
 await products.first().innerText()
 await products.last().innerText()
 console.log(await products.nth(3).innerText())
+// [CHECK MANUALLY]: Missing () and await on products.count (stores function reference instead of number).
 let prodCount=products.count
 let productContents=await products.allTextContents()
 

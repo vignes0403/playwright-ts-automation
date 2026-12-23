@@ -1,3 +1,13 @@
+/*
+ * Order / Track: PW-16
+ * Topic: Scroll Height, Custom Combo Box & Keyboard Clipboard
+ * Purpose: Checks document scrollHeight stability, selects an item in a custom #comboBox dropdown, and practices Ctrl+A/C/V, Tab, and Shift+Tab keyboard shortcuts.
+ * Key Concepts: keyboard.press/down/up/insertText, Tab/Shift+Tab navigation, document.body.scrollHeight, custom #comboBox dropdown
+ * QE Relevance: Good to know
+ * Key Takeaway / Gotcha: Filename says 2PWclass but contains no TypeScript classes; keyboard shortcuts like Control+A can be passed as a chord or separate down/press/up calls.
+ * Run Command: npx playwright test tests/06-mouse-keyboard-and-scroll/2PWclass.spec.ts
+ */
+// [CHECK MANUALLY]: Misnamed file (2PWclass contains no TypeScript classes; tests scroll, custom combo dropdown, and keyboard clipboard).
 import{test,expect,Locator} from '@playwright/test'
 
 test.beforeEach('verify Url',async({page})=>{
@@ -46,6 +56,7 @@ await page.locator('#dropdown div:nth-child(100)').click()
 
 })
 
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure; beforeEach navigates to testautomationpractice.blogspot.com despite 'sdetqa url' title.
 test.only('verify keyboard actions for sdetqa url',async({page})=>{
 
 
@@ -76,7 +87,8 @@ await page.keyboard.down('Control')
 await page.keyboard.press('V')
 await page.keyboard.up('Control')
 
-await page.screenshot({path:'tests/Additional/Download/screenshots/input2.png'})
+// [CHANGED]: 'tests/Additional/Download/screenshots/input2.png' -> 'test-results/screenshots/input2.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/input2.png'})
 
 
 await page.keyboard.press('Control+A')
@@ -98,7 +110,8 @@ await page.keyboard.up('Shift')
 await page.keyboard.press('Backspace')
 
 
-await page.screenshot({path:'tests/Additional/Download/screenshots/input3.png'})
+// [CHANGED]: 'tests/Additional/Download/screenshots/input3.png' -> 'test-results/screenshots/input3.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/input3.png'})
 }
 )
 

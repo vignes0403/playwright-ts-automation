@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-09
+ * Topic: Static Select Dropdowns & List Validation
+ * Purpose: Tests native <select> single/multi-select options, option counting, slice-safe sorting, duplicate detection via Set, and Map lookups.
+ * Key Concepts: selectOption (label/value/index), allTextContents, slice().sort(), localeCompare, Set<string>, Map<string, boolean|number>
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Use .slice().sort() or [...arr].sort() before comparing sorted order because Array.sort() mutates the original array in place.
+ * Run Command: npx playwright test tests/03-forms-and-dropdowns/1PwDropdownsStatic.spec.ts
+ */
 //list or dropdowns
 import{test, expect, Locator, Browser} from '@playwright/test'
 
@@ -62,6 +71,7 @@ await page.locator('#colors').selectOption(['Red'])//visible text
 await page.waitForTimeout(2000)
 
 const activeValueIs = await page.locator('#colors').inputValue();
+// [CHECK MANUALLY]: .toBe() checks strict equality with a RegExp object instead of .toMatch().
 expect(activeValueIs).toBe(/red/i);
 
 await page.locator('#colors').selectOption([{label:'Red'},{label:'Blue'},{label:'Green'}])//label
@@ -76,6 +86,7 @@ await page.waitForTimeout(2000)
 
 // options in list
 let listoptions:Locator= page.locator('#colors')
+// [CHECK MANUALLY]: Missing await, and #colors matches 1 <select> element instead of '#colors option' (7 options).
 expect(listoptions).toHaveCount(7)
 
 let allContent= await listoptions.allTextContents()//for all text availalbe in DOM
@@ -121,6 +132,7 @@ let jj=ii.sort()
 console.log(ii)
 console.log(jj)
 
+// [CHECK MANUALLY]: ii.sort() mutates ii in place and returns ii, so ii !== jj is always false.
 if(ii!==jj){
     console.log(ii,'original && sorted',jj )
 }else
@@ -231,6 +243,7 @@ productName= productName.toLowerCase()
 
 
 const activeValue = await page.locator('#colors').inputValue();
+// [CHECK MANUALLY]: #colors holds color values rather than 'us', so this assertion fails.
 expect(activeValue).toBe('us');
 
 
@@ -242,6 +255,7 @@ expect(activeValue).toBe('us');
 // await page.waitForTimeout(2000)
 })
 
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure and skips all other tests.
 test.only ('verify dropdown', async({page})=>{
 
 await page.goto("https://www.globalsqa.com/demo-site/select-dropdown-menu/", {waitUntil:'load'})

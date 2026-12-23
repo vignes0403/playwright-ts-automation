@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-19
+ * Topic: Frames & Nested Iframes
+ * Purpose: Compares page.frame({url}) + childFrames() against modern page.frameLocator() and locator(...).contentFrame() across nested iframes.
+ * Key Concepts: page.frames(), page.frame(), childFrames(), frameLocator(), contentFrame(), Frame type
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Prefer frameLocator() or locator().contentFrame() over page.frame() because they auto-wait and support strict locator chaining.
+ * Run Command: npx playwright test tests/07-dialogs-frames-and-shadow-dom/1PWFrames.spec.ts
+ */
 import{test,expect,Locator,Browser, Frame} from '@playwright/test'
 //inlineFrame(iframe)Html element alows to embed one or more html document with itself
 // //ex vids,ads etc.,
@@ -40,6 +49,7 @@ const page1 =await context.newPage()
         console.log('<----------------------------->')
            let radio=  childFrame[0].locator('div#i6')
            await radio.check()//select radio
+             // [CHECK MANUALLY]: Missing () and await on expect(radio).toBeChecked.
              expect(radio).toBeChecked
     
     
@@ -53,6 +63,7 @@ const page1 =await context.newPage()
         expect(value).toBe('dummy value')
         await link.click()
         await frame3.waitForTimeout(10000)
+        // [CHECK MANUALLY]: Missing await on async Playwright assertion expect(...).toBeVisible().
         expect(frame3.locator('img[class="responsive-img"]')).toBeVisible()
 
 
@@ -107,6 +118,7 @@ await expect(inputElement).toBeVisible()
 
 })
 
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure; innerFrame is assigned on last line without assertions.
 test.only('frame holds external site', async({page})=>{
 
     await page.goto('https://sdetqa.vercel.app/autoplay')

@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-24
+ * Topic: Test Groups, Tags & Annotations
+ * Purpose: Organizes tests into test.describe() suites, applies single and multi-tag metadata ({tag: ...}) for --grep CLI filtering, and documents annotation helpers.
+ * Key Concepts: test.describe(), {tag: string | string[]}, --grep / -g regex filtering, test.fixme/slow/only/skip/fail notes
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Use --grep '(?=.*@tag1)(?=.*@tag2)' for AND tag filtering and '@tag1|@tag2' for OR filtering from CLI.
+ * Run Command: npx playwright test tests/10-groups-tags-and-annotations/1PWGroups_Tags_Annotation.spec.ts
+ */
 import {test,expect} from '@playwright/test'
 
 

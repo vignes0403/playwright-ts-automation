@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-12
+ * Topic: Static HTML Web Tables
+ * Purpose: Counts rows/headers in BookTable, fetches cell data via Promise.all, filters books by author, and sums total prices.
+ * Key Concepts: table row/column locators, toHaveCount, Promise.all with .map(), allInnerTexts, parseInt
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Slice off the header row (allContent.slice(1)) before reading <td> cells per row to avoid empty/index errors on <th> rows.
+ * Run Command: npx playwright test tests/04-collections-and-webtables/1PwWebtables.spec.ts
+ */
 import{test,Locator,expect,Browser} from '@playwright/test'
 
 test('verify webtable elements', async({page})=>{
@@ -20,6 +29,7 @@ expect(tableCount).toBe(7)
 //count number of columns/headers
 
 let tableHeaders=tableRows.locator('th')
+// [CHECK MANUALLY]: Missing await on async Playwright assertion expect(tableHeaders).toHaveCount(4).
 expect(tableHeaders).toHaveCount(4)
 
 // read all data from specific row

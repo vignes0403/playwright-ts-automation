@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-10
+ * Topic: Dynamic & Custom Dropdowns
+ * Purpose: Automates live search auto-suggestions on Amazon India and a custom non-native role="listbox" dropdown in OrangeHRM.
+ * Key Concepts: waitFor({state: 'visible'}), toHaveCount, nth(), regex matching, custom div[role="listbox"] dropdowns
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Custom UI dropdowns without <select> cannot use .selectOption(); open the trigger and click the matching listbox option instead.
+ * Run Command: npx playwright test tests/03-forms-and-dropdowns/1PwDropdownsDynamic.spec.ts
+ */
 import{test,expect,Browser,Locator} from '@playwright/test'
 
 test('verify dropdowns dynamic', async({page})=>{
@@ -29,6 +38,7 @@ if(/isolate/i.test(suggestion))
 }
 
 // alternative
+// [CHECK MANUALLY]: para.trim is missing () (stores function references) and console.log(ii) prints the whole array each iteration.
 let ii=(await options.allTextContents()).map(para=>para.trim)
 for(let value of ii)
 {
@@ -43,6 +53,7 @@ for(let value of ii)
 
 })
 
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure and external sites (amazon.in / orangehrm) may flake in CI.
 test.only('verify orhm hidden select dropdown', async({page})=>{
 
 await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login',{waitUntil:'load'})

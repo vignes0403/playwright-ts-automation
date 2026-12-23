@@ -1,4 +1,13 @@
 /*
+ * Order / Track: PW-01
+ * Topic: Playwright Built-in Locators
+ * Purpose: Demonstrates all 7 Playwright getBy* user-facing locator methods across demo registration and local sample pages.
+ * Key Concepts: getByAltText, getByText, getByRole, getByLabel, getByPlaceholder, getByTitle, getByTestId, Locator type
+ * QE Relevance: Core for QE
+ * Key Takeaway / Gotcha: Prefer getByRole/getByLabel over CSS/XPath for resilience; getByText throws strict-mode errors if multiple elements match.
+ * Run Command: npx playwright test tests/01-locators/pwlocators.spec.ts
+ */
+/*
 
 Locator - Identifies the element on the page.
 DOM - Document Object Model
@@ -79,6 +88,7 @@ test("Verify Playwright Locators",async ({page})=>{
   // When to use: When your element has a meaningful title attribute.
 
 //await page.goto("file:///C:/Users/pavan/OneDrive/Desktop/playwrightlocators.html")
+// [CHECK MANUALLY]: Local VS Code Live Server URL; tests/app.html does not exist in repo and no webServer runs in CI.
 await page.goto("http://127.0.0.1:5500/tests/app.html");
 
     //const link:Locator=page.getByTitle("Home page link")

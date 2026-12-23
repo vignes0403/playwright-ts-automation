@@ -1,3 +1,12 @@
+/*
+ * Order / Track: PW-15
+ * Topic: Mouse & Keyboard Actions
+ * Purpose: Exercises right-click context menu + dialogs, hover tooltips, double-click, drag-and-drop (manual mouse vs dragTo), and keyboard slider keys.
+ * Key Concepts: click({button:'right'}), dblclick, hover, dragTo, mouse.down/up, keyboard.press/insertText/type, page.on/off('dialog'), Dialog type
+ * QE Relevance: Good to know
+ * Key Takeaway / Gotcha: Prefer high-level locator.dragTo() over manual mouse coordinates, and use page.off('dialog', handler) to clean up listeners.
+ * Run Command: npx playwright test tests/06-mouse-keyboard-and-scroll/1PWMouse_Keyboard.spec.ts
+ */
 import{test,Locator,expect,Browser} from '@playwright/test'
 import { Dialog } from '@playwright/test' 
 // await page.screenshot({path:'tests/Download/screenshots/test1.png'})
@@ -19,7 +28,8 @@ await expect(start_stop).toContainText(/stop/i)
 
 const rightclkbtn= page.locator('#rightClickBtn')
 await rightclkbtn.click({button:'right'})//right, left(default) & middle
-await page.screenshot({path:'tests/Download/screenshots/test1.png'})
+// [CHANGED]: 'tests/Download/screenshots/test1.png' -> 'test-results/screenshots/test1.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test1.png'})
 let all_options =await page.locator('#customContextMenu >button').allInnerTexts()
 console.log(all_options)
 
@@ -51,7 +61,8 @@ await tip.hover()
 console.log(await tip.getAttribute('title'))
 
 await page.waitForTimeout(4000)
-await page.screenshot({path:'tests/Download/screenshots/test1.png'})    })
+// [CHANGED]: 'tests/Download/screenshots/test1.png' -> 'test-results/screenshots/test1.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test1.png'})    })
 
 test('verify mouse hover testauto site',async({page})=>{
 await page.goto('https://testautomationpractice.blogspot.com/')
@@ -69,7 +80,8 @@ await page.mouse.down()
 await drop.hover()
 await page.mouse.up()
 
-await drop.screenshot({path:'tests/Download/screenshots/test3.png'})
+// [CHANGED]: 'tests/Download/screenshots/test3.png' -> 'test-results/screenshots/test3.png' (redirect runtime screenshot to ignored test-results/)
+await drop.screenshot({path:'test-results/screenshots/test3.png'})
 
 
 await page.goto('https://demo.guru99.com/test/drag_drop.html')
@@ -77,7 +89,8 @@ await page.goto('https://demo.guru99.com/test/drag_drop.html')
 //mouse approach for drag & drop
 let dragAmount  = page.locator('li[data-id="3"]')
 let dropamount= page.locator('#amt7')
-await page.screenshot({path:'tests/Download/screenshots/test1.png'})
+// [CHANGED]: 'tests/Download/screenshots/test1.png' -> 'test-results/screenshots/test1.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test1.png'})
 
 
 
@@ -85,14 +98,16 @@ await dragAmount.hover()
 await page.mouse.down()
 await dropamount.hover()
 await page.mouse.up()
-await page.screenshot({path:'tests/Download/screenshots/test1.png'})
+// [CHANGED]: 'tests/Download/screenshots/test1.png' -> 'test-results/screenshots/test1.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test1.png'})
 
 let dragSales = page.locator('li[class="block15 ui-draggable"]')
 let dropSales = page.locator('#loan')
 
 //inbuild
 await dragSales.dragTo(dropSales)
-await page.screenshot({path:'tests/Download/screenshots/test2.png'})
+// [CHANGED]: 'tests/Download/screenshots/test2.png' -> 'test-results/screenshots/test2.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test2.png'})
 })
 
 test('verify mouse test site',async({page})=>{
@@ -119,20 +134,23 @@ await drag.dragTo(drop)
 
 })
 
+// [CHECK MANUALLY]: test.only() left active — triggers forbidOnly CI failure and skips all other tests.
 test.only('verify keyboard slider test site',async({page})=>{
 let slider=page.locator('#priceSlider')
 
 await slider.focus()
 // await page.keyboard.press('Home')
 await page.keyboard.press('End')
-await page.screenshot({path:'tests/Download/screenshots/test1.png'})
+// [CHANGED]: 'tests/Download/screenshots/test1.png' -> 'test-results/screenshots/test1.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test1.png'})
 
 for(let i=0;i<50;i++){
 
 await page.keyboard.press('ArrowLeft')
 }
 
-await page.screenshot({path:'tests/Download/screenshots/test2.png'})
+// [CHANGED]: 'tests/Download/screenshots/test2.png' -> 'test-results/screenshots/test2.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test2.png'})
 await expect(slider).toHaveValue('50')
 
 let slider1=page.locator('[class="ui-slider-handle ui-corner-all ui-state-default"]').first()
@@ -141,15 +159,18 @@ await page.keyboard.press('Home')
 for(let i=0;i<100;i++){
     await page.keyboard.press('ArrowRight')
 }
-await page.screenshot({path:'tests/Download/screenshots/test1.png'})
+// [CHANGED]: 'tests/Download/screenshots/test1.png' -> 'test-results/screenshots/test1.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test1.png'})
 let slider2=page.locator('[class="ui-slider-handle ui-corner-all ui-state-default"]').last()
 await slider2.focus()
 await page.keyboard.press('End')
 for(let i=0;i<150;i++){
     await page.keyboard.press('ArrowLeft')
 }
-await page.screenshot({path:'tests/Download/screenshots/test2.png'})
+// [CHANGED]: 'tests/Download/screenshots/test2.png' -> 'test-results/screenshots/test2.png' (redirect runtime screenshot to ignored test-results/)
+await page.screenshot({path:'test-results/screenshots/test2.png'})
 
+// [CHECK MANUALLY]: Unawaited keyboard calls (insertText, type, up, down) at end of test without target element focus.
 page.keyboard.insertText('send text') //send text is entered in single shot
 //over rides existing data present in element
 page.keyboard.type('send text')//char is inserted one by one 
